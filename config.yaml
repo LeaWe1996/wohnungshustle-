@@ -1,0 +1,67 @@
+# ─────────────────────────────────────────────────────────────
+#  Wohnungsradar – deine Einstellungen
+#  Hier kannst du alles anpassen, ohne den Code anzufassen.
+# ─────────────────────────────────────────────────────────────
+
+# Deine Suchprofile. Eine Wohnung wird gemeldet, sobald sie zu
+# mindestens einem Profil passt. Alle Mieten sind WARMMIETEN.
+suchprofile:
+  - name: "Klein (1–2 Zi.)"
+    zimmer_min: 1
+    zimmer_max: 2
+    flaeche_min: 30
+    warmmiete_max: 850
+
+  - name: "Mittel (3 Zi.)"
+    zimmer_min: 3
+    zimmer_max: 3
+    flaeche_min: 75
+    warmmiete_max: 2000
+
+  - name: "Groß (4–5 Zi.)"
+    zimmer_min: 4
+    zimmer_max: 5
+    flaeche_min: 130
+    warmmiete_max: 3000
+
+# Wohnungen, für die ein WBS nötig ist, aussortieren?
+wbs_ausschliessen: true
+
+# Deine Kieze. Eine Wohnung passt, wenn ihre Postleitzahl in der
+# Liste steht ODER der Kiezname in ihrer Adresse vorkommt.
+# Hinweis: PLZ-Grenzen sind nicht genau die Kiezgrenzen. Wenn dir
+# Treffer fehlen oder zu viele kommen, ergänze/streiche hier PLZ.
+kieze:
+  Wedding:
+    namen: ["Wedding", "Gesundbrunnen"]
+    plz: ["13347", "13349", "13351", "13353", "13357", "13359"]
+  Moabit:
+    namen: ["Moabit"]
+    plz: ["10551", "10553", "10555", "10557", "10559"]
+  Schöneberg:
+    namen: ["Schöneberg", "Schoeneberg"]
+    plz: ["10777", "10779", "10781", "10783", "10787", "10789",
+          "10823", "10825", "10827", "10829", "12157"]
+  Prenzlauer Berg:
+    namen: ["Prenzlauer Berg", "Prenzlauerberg"]
+    plz: ["10405", "10407", "10409", "10435", "10437", "10439"]
+
+# Welche Portale durchsucht werden (true = an, false = aus).
+portale:
+  inberlinwohnen: true   # landeseigene: degewo, Gewobag, Howoge, WBM, Gesobau, Stadt und Land, berlinovo
+  immoscout24: true
+  kleinanzeigen: true
+  wg_gesucht: true
+
+# Kleinanzeigen zeigt in der Liste nur die Kaltmiete. Damit trotzdem
+# nach Warmmiete gefiltert werden kann, wird geschätzt:
+#   Warmmiete ≈ Kaltmiete + Fläche × dieser Wert
+# (In Berlin sind 3–3,50 €/m² Nebenkosten üblich.)
+nebenkosten_schaetzung_pro_qm: 3.0
+
+# Anzeigen mit diesen Wörtern im Titel werden ignoriert (Groß-/Kleinschreibung egal).
+ausschlusswoerter:
+  - "tausch"
+  - "ich suche"
+  - "zwischenmiete"
+  - "befristet"
